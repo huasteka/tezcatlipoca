@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint*)",
+      "Bash(npm run build*)",
+      "Bash(npm run test:unit*)",
+      "Bash(npm run preview*)",
+      "Bash(npx vitest *)",
+      "Bash(npx eslint *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git branch*)",
+      "PowerShell(npm run lint*)",
+      "PowerShell(npm run build*)",
+      "PowerShell(npm run test:unit*)",
+      "PowerShell(npm run preview*)",
+      "PowerShell(npx vitest *)",
+      "PowerShell(npx eslint *)",
+      "PowerShell(git status*)",
+      "PowerShell(git diff*)",
+      "PowerShell(git log*)",
+      "PowerShell(git show*)",
+      "PowerShell(git branch*)"
+    ],
+    "deny": [
+      "Bash(./deploy.sh*)",
+      "Bash(sh deploy.sh*)",
+      "Bash(sh ./deploy.sh*)",
+      "Bash(bash deploy.sh*)",
+      "Bash(bash ./deploy.sh*)",
+      "Bash(deploy.bat*)",
+      "Bash(./deploy.bat*)",
+      "Bash(cmd /c deploy.bat*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
+      "PowerShell(./deploy.sh*)",
+      "PowerShell(.\\deploy.bat*)",
+      "PowerShell(./deploy.bat*)",
+      "PowerShell(deploy.bat*)",
+      "PowerShell(cmd /c deploy.bat*)",
+      "PowerShell(git push --force*)",
+      "PowerShell(git push -f*)",
+      "PowerShell(git push * --force*)",
+      "PowerShell(git push * -f*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/lint-file.cjs\""
+          }
+        ]
+      }
+    ]
+  }
+}
