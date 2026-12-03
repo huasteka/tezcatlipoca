@@ -9,6 +9,12 @@ export default defineConfig({
   plugins: [
     vue(),
   ],
+  test: {
+    deps: {
+      // element-plus ships ESM that Node can't resolve directly (extensionless dayjs imports)
+      inline: ['element-plus'],
+    },
+  },
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
