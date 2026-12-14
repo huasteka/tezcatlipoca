@@ -64,7 +64,7 @@ Each CRUD resource follows the same layout:
 
 Adding a resource usually means touching all of: a service file + factory in the service `index.js`, the store, a routes file registered in `router/index.js`, the three views, the form component, a validator, and the matching `NavigationHeader<Domain>.vue` menu.
 
-`@` is aliased to `src/` (vite.config.js, jsconfig.json). ESLint uses `js.configs.recommended` + `eslint-plugin-vue`'s `flat/essential`.
+`@` is aliased to `src/` (vite.config.js). ESLint uses `js.configs.recommended` + `eslint-plugin-vue`'s `flat/essential`.
 
 ### Element Plus gotchas
 - An `el-form` ref exposes only methods (`validate`, `resetFields`, ...), not `model`: emit the local reactive model.
