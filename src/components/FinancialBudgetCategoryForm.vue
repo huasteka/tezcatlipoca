@@ -23,19 +23,18 @@ store.fetchBudgetGroupList().then(() => vm.isLoading = false);
 
 const navigateBack = () => router.push({ path: '/dashboard/finance-management/budget-categories' });
 
-const submitForm = (form) => {
+const submitForm = async (form) => {
   if (!form) {
     return;
   }
 
-  form.validate((valid) => {
-    if (!valid) {
-      return false;
-    }
+  const isValid = await form.validate().catch(() => false);
+  if (!isValid) {
+    return;
+  }
 
-    const { id, name, budgetGroupId } = form.model;
-    emit('submit', { id, name, group: { id: budgetGroupId } });
-  });
+  const { id, name, budgetGroupId } = createBudgetCategoryForm;
+  emit('submit', { id, name, group: { id: budgetGroupId } });
 }
 </script>
 

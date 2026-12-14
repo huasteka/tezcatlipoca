@@ -22,24 +22,23 @@ authStore.fetchUserProfile().then(() => {
   userSecurityForm.userId = authStore.userProfile.id;
 });
 
-const submitForm = (form) => {
+const submitForm = async (form) => {
   if (!form) {
     return;
   }
 
-  form.validate((valid) => {
-    if (!valid) {
-      return false;
-    }
+  const isValid = await form.validate().catch(() => false);
+  if (!isValid) {
+    return;
+  }
 
-    authStore
-      .changePassword(form.model)
-      .then(() => {
-        form.resetFields();
-        NotificationService.notifySuccess('Successfully changed user password', 'Password updated');
-      })
-      .catch(() => NotificationService.notifyError('Could not change user password'));
-  });
+  authStore
+    .changePassword(userSecurityForm)
+    .then(() => {
+      form.resetFields();
+      NotificationService.notifySuccess('Successfully changed user password', 'Password updated');
+    })
+    .catch(() => NotificationService.notifyError('Could not change user password'));
 };
 </script>
 

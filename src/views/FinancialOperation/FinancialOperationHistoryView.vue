@@ -140,7 +140,7 @@ const handleAccountSelection = (accountId) => {
   padding-left: 40px;
 }
 
-.el-select.el-select--default {
+.el-select {
   width: 650px;
 }
 

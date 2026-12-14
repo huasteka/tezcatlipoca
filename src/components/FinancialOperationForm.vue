@@ -48,27 +48,26 @@ const calculateNetValue = () => {
   createOperationForm.netValue = grossValue + addition - discount;
 }
 
-const submitForm = (form) => {
+const submitForm = async (form) => {
   if (!form) {
     return;
   }
 
-  form.validate((valid) => {
-    if (!valid) {
-      return false;
-    }
+  const isValid = await form.validate().catch(() => false);
+  if (!isValid) {
+    return;
+  }
 
-    const { budgetCategoryId, accountId, paymentTypeId, ...attributes } = form.model;
+  const { budgetCategoryId, accountId, paymentTypeId, ...attributes } = createOperationForm;
 
-    const operationModel = {
-      ...attributes,
-      category: { id: budgetCategoryId },
-      account: { id: accountId },
-      paymentType: { id: paymentTypeId },
-    };
+  const operationModel = {
+    ...attributes,
+    category: { id: budgetCategoryId },
+    account: { id: accountId },
+    paymentType: { id: paymentTypeId },
+  };
 
-    emit('submit', { model: operationModel, clearForm: form.resetFields });
-  });
+  emit('submit', { model: operationModel, clearForm: form.resetFields });
 }
 </script>
 
@@ -192,7 +191,7 @@ const submitForm = (form) => {
 .select-option-icon-position {
   float: right;
 }
-.el-select.el-select--default {
+.el-select {
   width: 450px;
 }
 </style>

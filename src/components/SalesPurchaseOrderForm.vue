@@ -94,23 +94,22 @@ const handleDeleteMerchandise = (merchandiseRow) => {
   calculateNetValue();
 }
 
-const submitForm = (form) => {
+const submitForm = async (form) => {
   if (!form) {
     return;
   }
 
-  form.validate((valid) => {
-    if (!valid) {
-      return false;
-    }
+  const isValid = await form.validate().catch(() => false);
+  if (!isValid) {
+    return;
+  }
 
-    const clearForm = () => {
-      form.resetFields();
-      createPurchaseForm.merchandises = [];
-    }
+  const clearForm = () => {
+    form.resetFields();
+    createPurchaseForm.merchandises = [];
+  }
 
-    emit('submit', { model: form.model, clearForm });
-  });
+  emit('submit', { model: createPurchaseForm, clearForm });
 }
 </script>
 
@@ -259,7 +258,7 @@ const submitForm = (form) => {
   float: right;
 }
 
-.el-select.el-select--default {
+.el-select {
   width: 450px;
 }
 
