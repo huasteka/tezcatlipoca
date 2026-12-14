@@ -1,18 +1,20 @@
 # syntax=docker/dockerfile:1
 
-FROM node:14.21.3-slim
+FROM node:24-slim
 
 ENV APP_HOME=/home/tezcatlipoca/app
 
-RUN npm install -g http-server
+RUN npm install -g http-server@14.1.1
 
 RUN mkdir -p ${APP_HOME}
 
 WORKDIR ${APP_HOME}
 
-COPY . .
+COPY package.json package-lock.json ./
 
-RUN npm install && npm cache clean --force
+RUN npm ci && npm cache clean --force
+
+COPY . .
 
 RUN npm run build
 
