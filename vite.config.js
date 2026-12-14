@@ -11,6 +11,11 @@ export default defineConfig({
   ],
   test: {
     environment: 'jsdom',
+    coverage: {
+      // counts the files no test imports as well
+      include: ['src/**/*.{js,vue}'],
+      reporter: ['text', 'lcov'],
+    },
     server: {
       deps: {
         // element-plus is processed by Vite so its ESM and CSS imports resolve under Vitest
