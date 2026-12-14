@@ -136,7 +136,7 @@ const submitForm = async (form) => {
           v-model="createPurchaseForm.discount"
           :precision="2"
           :min="0"
-          :max="createPurchaseForm.gross_value"
+          :max="Math.max(createPurchaseForm.gross_value, 0)"
           @change="calculateNetValue()"
         ></el-input-number>
       </el-form-item>
