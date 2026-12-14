@@ -1,5 +1,7 @@
 # Tezcatlipoca
 
+[![codecov](https://codecov.io/gh/huasteka/tezcatlipoca/branch/main/graph/badge.svg)](https://codecov.io/gh/huasteka/tezcatlipoca)
+
 Tezcatlipoca is a open source UI for small businesses management, developed with [Vue.js](https://vuejs.org).
 
 ## Recommended IDE Setup

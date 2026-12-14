@@ -1,5 +1,8 @@
 version: 2.1
 
+orbs:
+  codecov: codecov/codecov@6.1.0
+
 jobs:
   test:
     docker:
@@ -23,9 +26,15 @@ jobs:
           command: npx eslint .
       - run:
           name: Unit tests
-          command: npx vitest run --reporter=default --reporter=junit --outputFile.junit=test-results/junit.xml
+          command: npx vitest run --coverage --reporter=default --reporter=junit --outputFile.junit=test-results/junit.xml
       - store_test_results:
           path: test-results
+      # The orb reads the upload token from CODECOV_TOKEN, which is set in the
+      # CircleCI project settings (never in this file).
+      - codecov/upload:
+          files: ./coverage/lcov.info
+          disable_search: true
+          fail_on_error: true
       - run:
           name: Build
           command: npm run build
