@@ -14,9 +14,7 @@ setLogoutInterceptor(() => authStore.logout());
 
 const purchaseService = createPurchaseService(bearerToken);
 
-export const useSalesPurchaseStore = defineStore({
-  id: 'huitzilopochtli-purchases',
-
+export const useSalesPurchaseStore = defineStore('huitzilopochtli-purchases', {
   state: () => ({
     purchaseList: {},
     purchaseIncludedData: {},

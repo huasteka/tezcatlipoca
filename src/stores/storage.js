@@ -18,9 +18,7 @@ const measureUnitService = createMeasureUnitService(bearerToken);
 const itemService = createItemService(bearerToken);
 const operationService = createOperationService(bearerToken);
 
-export const useStorageStore = defineStore({
-  id: 'tepoztecatl',
-
+export const useStorageStore = defineStore('tepoztecatl', {
   state: () => ({
     operationHistory: [],
     storageList: {},

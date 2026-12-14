@@ -12,9 +12,7 @@ setLogoutInterceptor(() => authStore.logout());
 
 const deliveryAddressService = createDeliveryAddressService(bearerToken);
 
-export const useSalesDeliveryAddressStore = defineStore({
-  id: 'huitzilopochtli-delivery-address',
-
+export const useSalesDeliveryAddressStore = defineStore('huitzilopochtli-delivery-address', {
   state: () => ({
     deliveryAddressList: {},
     selectedDeliveryAddress: null,

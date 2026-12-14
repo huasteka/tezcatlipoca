@@ -15,8 +15,8 @@
     "@vueuse/core": "~7.7.0",
     "axios": "~0.26.0",
     "element-plus": "~2.0.4",
-    "pinia": "~2.0.11",
-    "vue": "~3.2.31",
+    "pinia": "~4.1.0",
+    "vue": "~3.5.47",
     "vue-router": "~4.0.12"
   },
   "devDependencies": {

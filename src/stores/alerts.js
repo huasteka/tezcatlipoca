@@ -1,9 +1,7 @@
 import { defineStore } from 'pinia';
 import MessageService from '../services/message';
 
-export const useAlertStore = defineStore({
-  id: 'alerts',
-
+export const useAlertStore = defineStore('alerts', {
   state: () => ({
     alerts: [],
   }),

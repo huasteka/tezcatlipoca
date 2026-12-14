@@ -1,9 +1,7 @@
 import { useLocalStorage } from '@vueuse/core';
 import { defineStore } from 'pinia';
 
-export const useNavigationStore = defineStore({
-  id: 'navigation',
-
+export const useNavigationStore = defineStore('navigation', {
   state: () => ({
     lastVisitedDashboard: useLocalStorage('navigationDashboard', 'dashboard'),
     lastVisitedSettings: useLocalStorage('navigationSettings', 'dashboard/settings/profile'),

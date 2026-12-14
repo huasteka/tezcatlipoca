@@ -12,9 +12,7 @@ setLogoutInterceptor(() => authStore.logout());
 
 const productService = createProductService(bearerToken);
 
-export const useSalesProductStore = defineStore({
-  id: 'huitzilopochtli-product',
-
+export const useSalesProductStore = defineStore('huitzilopochtli-product', {
   state: () => ({
     productList: {},
     selectedProduct: null,

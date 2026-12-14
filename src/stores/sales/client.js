@@ -14,9 +14,7 @@ setLogoutInterceptor(() => authStore.logout());
 
 const clientService = createClientService(bearerToken);
 
-export const useSalesClientStore = defineStore({
-  id: 'huitzilopochtli-client',
-
+export const useSalesClientStore = defineStore('huitzilopochtli-client', {
   state: () => ({
     clientList: {},
     clientIncludedData: {},

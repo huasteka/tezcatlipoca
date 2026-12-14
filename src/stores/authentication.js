@@ -3,9 +3,7 @@ import { defineStore } from 'pinia';
 import AuthService from '../services/authentication';
 import SerializationService from '../services/serializer';
 
-export const useAuthStore = defineStore({
-  id: 'authentication',
-
+export const useAuthStore = defineStore('authentication', {
   state: () => ({
     token: useLocalStorage('authenticationToken', null),
     profile: useLocalStorage('authenticationProfile', null, { serializer: SerializationService }),
