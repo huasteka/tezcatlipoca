@@ -69,7 +69,15 @@ const handleSelect = (key, keyPath) => {
 
 
 <style scoped>
-.el-menu--horizontal > .el-menu-item.dock-right {
-  margin-left: auto;
+/* Dock Settings and Logout to the right with a flexible pseudo-element rather than an auto margin:
+   Element Plus counts margins when deciding what to collapse into the "..." menu. */
+.el-menu--horizontal::after {
+  content: '';
+  flex: 1;
+  order: 1;
+}
+.el-menu--horizontal > .el-menu-item.dock-right,
+.el-menu--horizontal > .el-menu-item.dock-right ~ .el-menu-item {
+  order: 2;
 }
 </style>

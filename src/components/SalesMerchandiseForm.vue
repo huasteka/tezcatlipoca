@@ -44,18 +44,17 @@ productStore.fetchProductList().then(() => {
 
 const navigateBack = () => router.push({ path: '/dashboard/sales-management/merchandises' });
 
-const submitForm = (form) => {
+const submitForm = async (form) => {
   if (!form) {
     return;
   }
 
-  form.validate((valid) => {
-    if (!valid) {
-      return false;
-    }
+  const isValid = await form.validate().catch(() => false);
+  if (!isValid) {
+    return;
+  }
 
-    emit('submit', form.model);
-  });
+  emit('submit', createMerchandiseForm);
 }
 </script>
 
@@ -68,8 +67,8 @@ const submitForm = (form) => {
   >
     <el-form-item>
       <el-radio-group v-model="vm.hasProduct">
-        <el-radio border :label="true">Select Product</el-radio>
-        <el-radio border :label="false" :disabled="vm.blockProductCreate">Create Product</el-radio>
+        <el-radio border :value="true">Select Product</el-radio>
+        <el-radio border :value="false" :disabled="vm.blockProductCreate">Create Product</el-radio>
       </el-radio-group>
     </el-form-item>
 
@@ -141,7 +140,7 @@ const submitForm = (form) => {
   float: right;
 }
 
-.el-select.el-select--default {
+.el-select {
   width: 450px;
 }
 </style>

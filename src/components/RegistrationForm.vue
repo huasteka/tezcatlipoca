@@ -17,24 +17,23 @@ const registerForm = reactive({
 });
 const rules = reactive(registrationValidator);
 
-const submitForm = (form) => {
+const submitForm = async (form) => {
   if (!form) {
     return;
   }
 
-  form.validate((valid) => {
-    if (!valid) {
-      return false;
-    }
+  const isValid = await form.validate().catch(() => false);
+  if (!isValid) {
+    return;
+  }
 
-    authStore
-      .register(form.model)
-      .then(() => {
-        form.resetFields();
-        router.push({ path: '/dashboard' });
-      })
-      .catch(() => NotificationService.notifyError('Could not register'));
-  });
+  authStore
+    .register(registerForm)
+    .then(() => {
+      form.resetFields();
+      router.push({ path: '/dashboard' });
+    })
+    .catch(() => NotificationService.notifyError('Could not register'));
 };
 </script>
 
@@ -61,7 +60,7 @@ const submitForm = (form) => {
 
   <div class="align-router-link-right">
     <RouterLink to="/welcome" v-slot="{ href }" custom>
-      <el-link type="primary" :href="href" :underline="false">I already have an account</el-link>
+      <el-link type="primary" :href="href" underline="never">I already have an account</el-link>
     </RouterLink>
   </div>
 </template>

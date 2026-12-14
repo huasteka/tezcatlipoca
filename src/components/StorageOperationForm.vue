@@ -21,18 +21,17 @@ const createOperationFormRef = ref();
 const createOperationForm = reactive({ storage_id: null, item_id: null, quantity: 0 });
 const rules = reactive(createStorageOperationValidator);
 
-const submitForm = (form) => {
+const submitForm = async (form) => {
   if (!form) {
     return;
   }
 
-  form.validate((valid) => {
-    if (!valid) {
-      return false;
-    }
+  const isValid = await form.validate().catch(() => false);
+  if (!isValid) {
+    return;
+  }
 
-    emit('submit', { model: form.model, clearForm: form.resetFields });
-  });
+  emit('submit', { model: createOperationForm, clearForm: form.resetFields });
 }
 </script>
 
@@ -89,7 +88,7 @@ const submitForm = (form) => {
 .select-option-icon-position {
   float: right;
 }
-.el-select.el-select--default {
+.el-select {
   width: 450px;
 }
 </style>

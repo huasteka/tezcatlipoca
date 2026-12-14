@@ -21,23 +21,22 @@ authStore.fetchUserProfile().then(() => {
   userProfileForm.name = authStore.userProfile.name;
 });
 
-const submitForm = (form) => {
+const submitForm = async (form) => {
   if (!form) {
     return;
   }
 
-  form.validate((valid) => {
-    if (!valid) {
-      return false;
-    }
+  const isValid = await form.validate().catch(() => false);
+  if (!isValid) {
+    return;
+  }
 
-    authStore
-      .changeUserName(form.model)
-      .then(() => {
-        NotificationService.notifySuccess('Successfully updated user profile', 'Profile updated')
-      })
-      .catch(() => NotificationService.notifyError('Could not update user profile'));
-  });
+  authStore
+    .changeUserName(userProfileForm)
+    .then(() => {
+      NotificationService.notifySuccess('Successfully updated user profile', 'Profile updated')
+    })
+    .catch(() => NotificationService.notifyError('Could not update user profile'));
 };
 </script>
 

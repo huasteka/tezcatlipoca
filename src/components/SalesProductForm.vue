@@ -17,18 +17,17 @@ const rules = reactive(createProductValidator);
 
 const navigateBack = () => router.push({ path: '/dashboard/sales-management/products' });
 
-const submitForm = (form) => {
+const submitForm = async (form) => {
   if (!form) {
     return;
   }
 
-  form.validate((valid) => {
-    if (!valid) {
-      return false;
-    }
+  const isValid = await form.validate().catch(() => false);
+  if (!isValid) {
+    return;
+  }
 
-    emit('submit', form.model);
-  });
+  emit('submit', createProductForm);
 }
 </script>
 

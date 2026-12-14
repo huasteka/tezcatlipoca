@@ -24,9 +24,9 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      meta: {
-        skipAuthenticated: true,
-      },
+      redirect: () => ({
+        name: useAuthStore().isAuthenticated ? 'dashboard.main' : 'welcome.login',
+      }),
     },
     {
       path: '/welcome',
@@ -83,25 +83,12 @@ const router = createRouter({
   ],
 });
 
-router.beforeEach((from, to, next) => {
+router.beforeEach((to) => {
   const store = useAuthStore();
 
-  if (store.isAuthenticated && from.matched.some(record => record.meta.skipAuthenticated)) {
-    next({ name: 'dashboard.main' });
-    return;
+  if (!store.isAuthenticated && to.matched.some(record => record.meta.protected)) {
+    return { name: 'welcome.login' };
   }
-
-  if (!store.isAuthenticated && from.matched.some(record => record.meta.skipAuthenticated)) {
-    next({ name: 'welcome.login' });
-    return;
-  }
-
-  if (!store.isAuthenticated && from.matched.some(record => record.meta.protected)) {
-    next({ name: 'welcome.login' });
-    return;
-  }
-
-  next();
 });
 
 export default router;

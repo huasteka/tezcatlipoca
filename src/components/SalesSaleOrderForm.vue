@@ -94,23 +94,22 @@ const handleDeleteMerchandise = (merchandiseRow) => {
   calculateNetValue();
 }
 
-const submitForm = (form) => {
+const submitForm = async (form) => {
   if (!form) {
     return;
   }
 
-  form.validate((valid) => {
-    if (!valid) {
-      return false;
-    }
+  const isValid = await form.validate().catch(() => false);
+  if (!isValid) {
+    return;
+  }
 
-    const clearForm = () => {
-      form.resetFields();
-      createSalesForm.merchandises = [];
-    }
+  const clearForm = () => {
+    form.resetFields();
+    createSalesForm.merchandises = [];
+  }
 
-    emit('submit', { model: form.model, clearForm });
-  });
+  emit('submit', { model: createSalesForm, clearForm });
 }
 </script>
 
@@ -137,7 +136,7 @@ const submitForm = (form) => {
           v-model="createSalesForm.discount"
           :precision="2"
           :min="0"
-          :max="createSalesForm.gross_value"
+          :max="Math.max(createSalesForm.gross_value, 0)"
           @change="calculateNetValue()"
         ></el-input-number>
       </el-form-item>
@@ -252,7 +251,7 @@ const submitForm = (form) => {
   float: right;
 }
 
-.el-select.el-select--default {
+.el-select {
   width: 450px;
 }
 

@@ -39,19 +39,18 @@ store.fetchAccountList().then(() => vm.isLoading = false);
 
 const navigateBack = () => router.push({ path: '/dashboard/finance-management/payment-types' });
 
-const submitForm = (form) => {
+const submitForm = async (form) => {
   if (!form) {
     return;
   }
 
-  form.validate((valid) => {
-    if (!valid) {
-      return false;
-    }
+  const isValid = await form.validate().catch(() => false);
+  if (!isValid) {
+    return;
+  }
 
-    const { id, name, terms, paymentAccountId } = form.model;
-    emit('submit', { id, name, terms, paymentAccount: { id: paymentAccountId } });
-  });
+  const { id, name, terms, paymentAccountId } = createPaymentTypeForm;
+  emit('submit', { id, name, terms, paymentAccount: { id: paymentAccountId } });
 }
 </script>
 

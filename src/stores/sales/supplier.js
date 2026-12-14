@@ -14,9 +14,7 @@ setLogoutInterceptor(() => authStore.logout());
 
 const supplierService = createSupplierService(bearerToken);
 
-export const useSalesSupplierStore = defineStore({
-  id: 'huitzilopochtli-supplier',
-
+export const useSalesSupplierStore = defineStore('huitzilopochtli-supplier', {
   state: () => ({
     supplierList: {},
     supplierIncludedData: {},

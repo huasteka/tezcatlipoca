@@ -26,18 +26,17 @@ const createStorageTransferForm = reactive({
 });
 const rules = reactive(createStorageTransferValidator);
 
-const submitForm = (form) => {
+const submitForm = async (form) => {
   if (!form) {
     return;
   }
 
-  form.validate((valid) => {
-    if (!valid) {
-      return false;
-    }
+  const isValid = await form.validate().catch(() => false);
+  if (!isValid) {
+    return;
+  }
 
-    emit('submit', { model: form.model, clearForm: form.resetFields });
-  });
+  emit('submit', { model: createStorageTransferForm, clearForm: form.resetFields });
 }
 </script>
 
@@ -124,7 +123,7 @@ const submitForm = (form) => {
 .select-option-icon-position {
   float: right;
 }
-.el-select.el-select--default {
+.el-select {
   width: 450px;
 }
 </style>

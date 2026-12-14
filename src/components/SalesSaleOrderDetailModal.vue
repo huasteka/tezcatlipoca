@@ -29,7 +29,7 @@ const handleToggleVisibility = () => {
 }
 
 const buildSummary = ({ data }) => {
-  const result = data.reduce((sum, c) => sum += (c['retail_price'] * c['quantity']), 0);
+  const result = data.reduce((sum, c) => sum + (c['retail_price'] * c['quantity']), 0);
   return ['Total', '', getMoney(result), ''];
 }
 </script>

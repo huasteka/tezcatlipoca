@@ -16,24 +16,23 @@ const loginForm = reactive({
 });
 const rules = reactive(loginValidator);
 
-const submitForm = (form) => {
+const submitForm = async (form) => {
   if (!form) {
     return;
   }
 
-  form.validate((valid) => {
-    if (!valid) {
-      return false;
-    }
+  const isValid = await form.validate().catch(() => false);
+  if (!isValid) {
+    return;
+  }
 
-    authStore
-      .login(form.model)
-      .then(() => {
-        form.resetFields();
-        router.push({ path: '/dashboard' });
-      })
-      .catch(() => NotificationService.notifyError('Credentials are incorrect'));
-  });
+  authStore
+    .login(loginForm)
+    .then(() => {
+      form.resetFields();
+      router.push({ path: '/dashboard' });
+    })
+    .catch(() => NotificationService.notifyError('Credentials are incorrect'));
 };
 </script>
 
@@ -56,7 +55,7 @@ const submitForm = (form) => {
 
   <div class="align-router-link-right">
     <RouterLink to="/welcome/register" v-slot="{ href }" custom>
-      <el-link type="primary" :href="href" :underline="false">Don't have an account?</el-link>
+      <el-link type="primary" :href="href" underline="never">Don't have an account?</el-link>
     </RouterLink>
   </div>
 </template>

@@ -39,18 +39,17 @@ store.fetchMeasureUnitList().then(() => vm.isLoading = false);
 
 const navigateBack = () => router.push({ path: '/dashboard/storage-management/items' });
 
-const submitForm = (form) => {
+const submitForm = async (form) => {
   if (!form) {
     return;
   }
 
-  form.validate((valid) => {
-    if (!valid) {
-      return false;
-    }
+  const isValid = await form.validate().catch(() => false);
+  if (!isValid) {
+    return;
+  }
 
-    emit('submit', form.model);
-  });
+  emit('submit', createItemForm);
 }
 </script>
 

@@ -14,9 +14,7 @@ setLogoutInterceptor(() => authStore.logout());
 
 const merchandiseService = createMerchandiseService(bearerToken);
 
-export const useSalesMerchandiseStore = defineStore({
-  id: 'huitzilopochtli-merchandise',
-
+export const useSalesMerchandiseStore = defineStore('huitzilopochtli-merchandise', {
   state: () => ({
     merchandiseList: {},
     merchandiseIncludedData: {},

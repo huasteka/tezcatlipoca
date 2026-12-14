@@ -1,9 +1,7 @@
 import { defineStore } from 'pinia';
 import MessageService from '../services/message';
 
-export const useAlertStore = defineStore({
-  id: 'alerts',
-
+export const useAlertStore = defineStore('alerts', {
   state: () => ({
     alerts: [],
   }),
@@ -32,9 +30,12 @@ export const useAlertStore = defineStore({
     },
 
     remove(alertId) {
-      this.$patch((state) => ({
-        alerts: state.alerts.filter((alert) => alert.id !== alertId)
-      }));
+      this.$patch((state) => {
+        const index = state.alerts.findIndex((alert) => alert.id === alertId);
+        if (index !== -1) {
+          state.alerts.splice(index, 1);
+        }
+      });
     }
   }
 });

@@ -20,9 +20,7 @@ const accountService = createAccountService(bearerToken);
 const paymentTypeService = createPaymentTypeService(bearerToken);
 const entryService = createEntryService(bearerToken);
 
-export const useFinancialStore = defineStore({
-  id: 'yacatecuhtli',
-
+export const useFinancialStore = defineStore('yacatecuhtli', {
   state: () => ({
     operationHistory: [],
     budgetGroupList: {},
