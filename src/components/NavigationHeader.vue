@@ -4,6 +4,7 @@ import {
   Odometer,
   Setting,
   SwitchButton,
+  User,
 } from '@element-plus/icons-vue';
 import { useAuthStore } from '@/stores/authentication';
 import { useNavigationStore } from '@/stores/navigation';
@@ -14,6 +15,9 @@ import NavigationHeaderStorage from './NavigationHeaderStorage.vue';
 
 const authStore = useAuthStore();
 const navigationStore = useNavigationStore();
+
+// decides what the menu shows
+authStore.fetchUserProfile().catch(() => null);
 
 const activeIndex = ref(navigationStore.currentDashboardPath);
 
@@ -50,6 +54,13 @@ const handleSelect = (key, keyPath) => {
     <NavigationHeaderFinance />
 
     <NavigationHeaderSales />
+
+    <el-menu-item v-if="authStore.can('auth.role.read')" index="dashboard/users">
+      <el-icon>
+        <User />
+      </el-icon>
+      <span>Users</span>
+    </el-menu-item>
 
     <el-menu-item index="dashboard/settings" class="dock-right">
       <el-icon>

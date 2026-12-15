@@ -3,10 +3,12 @@ import { reactive } from 'vue';
 import { Minus, Plus, QuestionFilled, View } from '@element-plus/icons-vue';
 import SalesPurchaseOrderDetailModal from '@/components/SalesPurchaseOrderDetailModal.vue';
 import SalesSaleOrderDetailModal from '@/components/SalesSaleOrderDetailModal.vue';
+import { useAuthStore } from '@/stores/authentication';
 import CurrencyService from '@/services/currencyFormatter';
 import { useSalesSaleStore } from '@/stores/sales/sale';
 import { useSalesPurchaseStore } from '@/stores/sales/purchase';
 
+const authStore = useAuthStore();
 const saleStore = useSalesSaleStore();
 const purchaseStore = useSalesPurchaseStore();
 
@@ -17,7 +19,8 @@ const operationTypes = {
 
 const vm = reactive({
   isLoading: true,
-  type: operationTypes.SALES,
+  // a procurement manager only reads purchases
+  type: authStore.can('sales.sale.read') ? operationTypes.SALES : operationTypes.PURCHASES,
   history: [],
   selectionId: null,
   isModalOpen: false,
@@ -111,8 +114,8 @@ const handleOperationTypeSelection = (operationType) => {
         v-model="vm.type"
         @change="handleOperationTypeSelection($event)"
       >
-        <el-option label="Sales" value="sales"></el-option>
-        <el-option label="Purchases" value="purchases"></el-option>
+        <el-option v-if="authStore.can('sales.sale.read')" label="Sales" value="sales"></el-option>
+        <el-option v-if="authStore.can('procurement.purchase.read')" label="Purchases" value="purchases"></el-option>
       </el-select>
     </el-form-item>
   </el-form>

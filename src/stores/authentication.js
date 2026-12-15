@@ -15,6 +15,11 @@ export const useAuthStore = defineStore('authentication', {
     isAuthenticated: (state) => state.token !== null,
 
     userProfile: (state) => state.profile || {},
+
+    can: (state) => (permission) => (state.profile?.permissions ?? []).includes(permission),
+
+    // any permission of a system, such as 'finance.'
+    canAny: (state) => (prefix) => (state.profile?.permissions ?? []).some((permission) => permission.startsWith(prefix)),
   },
 
   actions: {
@@ -29,10 +34,6 @@ export const useAuthStore = defineStore('authentication', {
     },
 
     async fetchUserProfile() {
-      if (this.profile !== null) {
-        return;
-      }
-
       const response = await AuthService.fetchUserProfile(this.token);
       this.$patch((state) => state.profile = response.data);
     },
@@ -45,6 +46,15 @@ export const useAuthStore = defineStore('authentication', {
     async changePassword({ userId, currentPassword, password, passwordConfirmation }) {
       const response = await AuthService.changePassword(this.token, { userId, currentPassword, password, passwordConfirmation });
       this.$patch((state) => state.profile = response.data);
+    },
+
+    async fetchUsers() {
+      const response = await AuthService.fetchUsers(this.token);
+      return response.data;
+    },
+
+    async changeUserRole({ userId, role }) {
+      await AuthService.changeUserRole(this.token, { userId, role });
     },
 
     logout() {

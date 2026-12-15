@@ -28,6 +28,14 @@ export default {
     return connector.get('/users/profile', headers(token));
   },
 
+  fetchUsers(token) {
+    return connector.get('/users', headers(token));
+  },
+
+  changeUserRole(token, { userId, role }) {
+    return connector.put(`/users/${userId}/role`, { role }, headers(token));
+  },
+
   changeUserName(token, { userId, name }) {
     return connector.put(`/users/${userId}`, { name }, headers(token));
   },
