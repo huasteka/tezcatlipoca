@@ -65,7 +65,7 @@ export const useSalesClientStore = defineStore('huitzilopochtli-client', {
 
     async createClient({ name, legal_document_code }) {
       const { data } = await clientService.createClient({ name, legal_document_code });
-      this.$patch((state) => state.clientList[data.data.id] = data.data);
+      this.$patch((state) => Object.assign(state.clientList, responseToMapReducer([data.data])));
       return data.data.id;
     },
 

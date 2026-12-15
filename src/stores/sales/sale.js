@@ -77,7 +77,7 @@ export const useSalesSaleStore = defineStore('huitzilopochtli-sales', {
 
     async createSale(salePayload) {
       const { data } = await saleService.createSale(salePayload);
-      this.$patch((state) => state.saleList[data.data.id] = data.data);
+      this.$patch((state) => Object.assign(state.saleList, responseToMapReducer([data.data])));
     },
 
     async updateSale({ id, ...salePayload }) {

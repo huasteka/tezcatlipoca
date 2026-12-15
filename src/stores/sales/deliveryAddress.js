@@ -40,7 +40,7 @@ export const useSalesDeliveryAddressStore = defineStore('huitzilopochtli-deliver
 
     async createDeliveryAddress(deliveryAddress) {
       const { data } = await deliveryAddressService.createDeliveryAddress(deliveryAddress);
-      this.$patch((state) => state.deliveryAddressList[data.data.id] = { id: data.data.id, ...data.data });
+      this.$patch((state) => Object.assign(state.deliveryAddressList, responseToMapReducer([data.data])));
     },
 
     async updateDeliveryAddress({ id, ...deliveryAddress }) {

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Tezcatlipoca is a Vue 3 single-page frontend for small-business management (storage/inventory, finance, sales). It has no backend of its own: it talks to several separate REST microservices of the same "huasteka" project, whose base URLs are hardcoded in `src/config.js`.
+Tezcatlipoca is a Vue 3 single-page frontend for small-business management (storage/inventory, finance, sales). It has no backend of its own: it talks to several separate REST microservices of the same "huasteka" project, whose base URLs are set in `src/config.js`: Heroku by default, overridden at build time by `VITE_<SERVICE>_URL` (`.env.development` points `npm run dev` at localhost).
 
 Stack: Vue 3 (`<script setup>` SFCs, plain JavaScript — no TypeScript), Vite 8, Pinia 4, Vue Router 5 (hash history), Vitest 5, ESLint 10, Element Plus for all UI and form validation, Axios.
 

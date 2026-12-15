@@ -40,7 +40,7 @@ export const useSalesProductStore = defineStore('huitzilopochtli-product', {
 
     async createProduct({ name, code }) {
       const { data } = await productService.createProduct({ name, code });
-      this.$patch((state) => state.productList[data.data.id] = { id: data.data.id, ...data.data });
+      this.$patch((state) => Object.assign(state.productList, responseToMapReducer([data.data])));
     },
 
     async updateProduct({ id, name, code }) {

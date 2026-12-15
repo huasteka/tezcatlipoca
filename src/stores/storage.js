@@ -54,12 +54,12 @@ export const useStorageStore = defineStore('tepoztecatl', {
 
     async createStorage({ name, code }) {
       const { data } = await storageService.createStorage({ name, code });
-      this.$patch((state) => state.storageList[data.data.id] = data.data);
+      this.$patch((state) => Object.assign(state.storageList, responseToMapReducer([data.data])));
     },
 
     async createNestedStorage({ parentId, name, code }) {
       const { data } = await storageService.createNestedStorage({ parentId, childStorage: { name, code } });
-      this.$patch((state) => state.storageList[parentId]['children']?.push(data.data));
+      this.$patch((state) => state.storageList[parentId]['children']?.push({ id: data.data.id, ...data.data.attributes }));
     },
 
     async updateStorage({ id, name, code }) {
@@ -90,7 +90,7 @@ export const useStorageStore = defineStore('tepoztecatl', {
 
     async createMeasureUnit({ name, acronym }) {
       const { data } = await measureUnitService.createMeasureUnit({ name, acronym });
-      this.$patch((state) => state.measureUnitList[data.data.id] = data.data);
+      this.$patch((state) => Object.assign(state.measureUnitList, responseToMapReducer([data.data])));
     },
 
     async updateMeasureUnit({ id, name, acronym }) {
@@ -131,7 +131,7 @@ export const useStorageStore = defineStore('tepoztecatl', {
         output_quantity
       };
       const { data } = await itemService.createItem(createdItem);
-      this.$patch((state) => state.itemList[data.data.id] = data.data);
+      this.$patch((state) => Object.assign(state.itemList, responseToMapReducer([data.data])));
     },
 
     async updateItem({

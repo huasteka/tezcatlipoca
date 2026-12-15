@@ -76,7 +76,7 @@ export const useSalesMerchandiseStore = defineStore('huitzilopochtli-merchandise
 
     async createMerchandise(merchandise) {
       const { data } = await merchandiseService.createMerchandise(merchandise);
-      this.$patch((state) => state.merchandiseList[data.data.id] = data.data);
+      this.$patch((state) => Object.assign(state.merchandiseList, responseToMapReducer([data.data])));
     },
 
     async updateMerchandise({ id, ...merchandise }) {

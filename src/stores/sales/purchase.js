@@ -77,7 +77,7 @@ export const useSalesPurchaseStore = defineStore('huitzilopochtli-purchases', {
 
     async createPurchase(purchasePayload) {
       const { data } = await purchaseService.createPurchase(purchasePayload);
-      this.$patch((state) => state.purchaseList[data.data.id] = data.data);
+      this.$patch((state) => Object.assign(state.purchaseList, responseToMapReducer([data.data])));
     },
 
     async updatePurchase({ id, ...purchasePayload }) {
