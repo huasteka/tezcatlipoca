@@ -42,8 +42,8 @@ export const useAuthStore = defineStore('authentication', {
       this.$patch((state) => state.profile = response.data);
     },
 
-    async changePassword({ userId, password, passwordConfirmation }) {
-      const response = await AuthService.changePassword(this.token, { userId, password, passwordConfirmation });
+    async changePassword({ userId, currentPassword, password, passwordConfirmation }) {
+      const response = await AuthService.changePassword(this.token, { userId, currentPassword, password, passwordConfirmation });
       this.$patch((state) => state.profile = response.data);
     },
 

@@ -11,6 +11,7 @@ authStore.fetchUserProfile();
 const userSecurityFormRef = ref();
 const userSecurityForm = reactive({
   userId: '',
+  currentPassword: '',
   password: '',
   passwordConfirmation: '',
 });
@@ -47,6 +48,10 @@ const submitForm = async (form) => {
     <h2>Security Settings</h2>
 
     <el-form label-width="175px" ref="userSecurityFormRef" :model="userSecurityForm" :rules="rules">
+      <el-form-item label="Current Password" prop="currentPassword">
+        <el-input v-model="userSecurityForm.currentPassword" type="password" autocomplete="current-password"></el-input>
+      </el-form-item>
+
       <el-form-item label="Password" prop="password">
         <el-input v-model="userSecurityForm.password" type="password" autocomplete="off"></el-input>
       </el-form-item>

@@ -1,4 +1,9 @@
 const validationSchema = {
+  currentPassword: [{
+    required: true,
+    message: 'Please, input the current password',
+    trigger: 'blur',
+  }],
   password: [{
     required: true,
     message: 'Please, input the password',

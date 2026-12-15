@@ -32,7 +32,7 @@ export default {
     return connector.put(`/users/${userId}`, { name }, headers(token));
   },
 
-  changePassword(token, { userId, password, passwordConfirmation }) {
-    return connector.post(`/users/${userId}/change-password`, { password, passwordConfirmation }, headers(token));
+  changePassword(token, { userId, currentPassword, password, passwordConfirmation }) {
+    return connector.post(`/users/${userId}/change-password`, { currentPassword, password, passwordConfirmation }, headers(token));
   },
 };
