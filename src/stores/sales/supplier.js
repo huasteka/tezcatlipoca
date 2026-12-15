@@ -76,13 +76,14 @@ export const useSalesSupplierStore = defineStore('huitzilopochtli-supplier', {
     async updateSupplier({ id, name, trade_name, legal_document_code }) {
       const updatedSupplier = { id, name, trade_name, legal_document_code };
       await supplierService.updateSupplier(updatedSupplier);
-      this.$patch((state) => state.supplierList[id] = updatedSupplier);
+      // The form data lacks the relationships, so drop the entry and let the next read fetch it
+      this.$patch((state) => delete state.supplierList[id]);
       return id;
     },
 
     async updateSupplierContact(supplier_id, { id, ...contact }) {
-      await supplierService.createSupplierContact(supplier_id, { id, ...contact });
-      this.$patch((state) => state.supplierIncludedData['contacts'][id] = contact);
+      await supplierService.updateSupplierContact(supplier_id, { id, ...contact });
+      this.$patch((state) => state.supplierIncludedData['contacts'][id] = { id, ...contact });
     },
 
     async deleteSupplier(supplier_id) {

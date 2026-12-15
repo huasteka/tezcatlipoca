@@ -82,7 +82,8 @@ export const useSalesMerchandiseStore = defineStore('huitzilopochtli-merchandise
     async updateMerchandise({ id, ...merchandise }) {
       const updatedMerchandise = { id, ...merchandise };
       await merchandiseService.updateMerchandise(updatedMerchandise);
-      this.$patch((state) => state.merchandiseList[id] = updatedMerchandise);
+      // The form data lacks the relationships, so drop the entry and let the next read fetch it
+      this.$patch((state) => delete state.merchandiseList[id]);
     },
 
     async deleteMerchandise(merchandise_id) {

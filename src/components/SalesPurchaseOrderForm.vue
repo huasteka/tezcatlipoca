@@ -2,6 +2,7 @@
 import { ref, reactive } from 'vue';
 import { Delete, EditPen, Plus, Select } from '@element-plus/icons-vue';
 import { purchaseValidationSchema } from '@/validators/createPurchaseValidator';
+import { applyDiscount, removeLine } from '@/utils/orderTotals';
 import { useSalesMerchandiseStore } from '@/stores/sales/merchandise';
 import { useSalesSupplierStore } from '@/stores/sales/supplier';
 
@@ -46,14 +47,7 @@ Promise.all([
   vm.supplierList = supplierStore.suppliersFixed;
 });
 
-const calculateNetValue = () => {
-  const { gross_value, discount } = createPurchaseForm;
-  if (gross_value < discount) {
-    createPurchaseForm.discount = gross_value;
-  } else {
-    createPurchaseForm.net_value = gross_value - discount;
-  }
-}
+const calculateNetValue = () => applyDiscount(createPurchaseForm);
 
 const handleMerchandiseSelect = (merchandiseId) => {
   const selectedMerchandise = vm.merchandiseList.find((m) => m.id === merchandiseId);
@@ -86,9 +80,7 @@ const handleUpdateMerchandise = (merchandiseRow) => {
 }
 
 const handleDeleteMerchandise = (merchandiseRow) => {
-  createPurchaseForm.merchandises = createPurchaseForm.merchandises.filter(
-    ({ supplier_id, id }) => merchandiseRow.id !== id && merchandiseRow.supplier_id !== supplier_id
-  );
+  createPurchaseForm.merchandises = removeLine(createPurchaseForm.merchandises, merchandiseRow);
 
   createPurchaseForm.gross_value -= merchandiseRow.purchase_price * merchandiseRow.quantity;
   calculateNetValue();

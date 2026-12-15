@@ -2,6 +2,7 @@
 import { ref, reactive } from 'vue';
 import { Delete, EditPen, Plus, Select } from '@element-plus/icons-vue';
 import { salesValidationSchema } from '@/validators/createSalesValidator';
+import { applyDiscount, removeLine } from '@/utils/orderTotals';
 import { useSalesMerchandiseStore } from '@/stores/sales/merchandise';
 import { useSalesClientStore } from '@/stores/sales/client';
 
@@ -46,14 +47,7 @@ Promise.all([
   vm.clientList = clientStore.clientsFixed;
 });
 
-const calculateNetValue = () => {
-  const { gross_value, discount } = createSalesForm;
-  if (gross_value < discount) {
-    createSalesForm.discount = gross_value;
-  } else {
-    createSalesForm.net_value = gross_value - discount;
-  }
-}
+const calculateNetValue = () => applyDiscount(createSalesForm);
 
 const handleMerchandiseSelect = (merchandiseId) => {
   const selectedMerchandise = vm.merchandiseList.find((m) => m.id === merchandiseId);
@@ -86,9 +80,7 @@ const handleUpdateMerchandise = (merchandiseRow) => {
 }
 
 const handleDeleteMerchandise = (merchandiseRow) => {
-  createSalesForm.merchandises = createSalesForm.merchandises.filter(
-    ({ client_id, id }) => merchandiseRow.id !== id && merchandiseRow.client_id !== client_id
-  );
+  createSalesForm.merchandises = removeLine(createSalesForm.merchandises, merchandiseRow);
 
   createSalesForm.gross_value -= merchandiseRow.retail_price * merchandiseRow.quantity;
   calculateNetValue();

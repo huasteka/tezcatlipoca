@@ -46,7 +46,8 @@ export const useSalesDeliveryAddressStore = defineStore('huitzilopochtli-deliver
     async updateDeliveryAddress({ id, ...deliveryAddress }) {
       const updatedDeliveryAddress = { id, ...deliveryAddress };
       await deliveryAddressService.updateDeliveryAddress(updatedDeliveryAddress);
-      this.$patch((state) => state.deliveryAddressList[id] = updatedDeliveryAddress);
+      // The form data lacks the relationships, so drop the entry and let the next read fetch it
+      this.$patch((state) => delete state.deliveryAddressList[id]);
     },
 
     async deleteDeliveryAddress(delivery_address_id) {

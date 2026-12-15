@@ -76,13 +76,14 @@ export const useSalesClientStore = defineStore('huitzilopochtli-client', {
     async updateClient({ id, name, legal_document_code }) {
       const updatedClient = { id, name, legal_document_code };
       await clientService.updateClient(updatedClient);
-      this.$patch((state) => state.clientList[id] = updatedClient);
+      // The form data lacks the relationships, so drop the entry and let the next read fetch it
+      this.$patch((state) => delete state.clientList[id]);
       return id;
     },
 
     async updateClientContact(client_id, { id, ...contact }) {
-      await clientService.createClientContact(client_id, { id, ...contact });
-      this.$patch((state) => state.clientIncludedData['contacts'][id] = contact);
+      await clientService.updateClientContact(client_id, { id, ...contact });
+      this.$patch((state) => state.clientIncludedData['contacts'][id] = { id, ...contact });
     },
 
     async deleteClient(client_id) {
