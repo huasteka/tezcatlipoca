@@ -1,3 +1,5 @@
+import { getFinanceList } from '../pages';
+
 export default function createService(connector, headers) {
   return {
     createBudgetCategory(budgetCategory) {
@@ -17,13 +19,7 @@ export default function createService(connector, headers) {
     },
 
     fetchBudgetCategoryList(pagination = null) {
-      let config = { ...headers };
-
-      if (pagination !== null) {
-        config = { ...config, params: { ...pagination } };
-      }
-
-      return connector.get('/budget-categories', config);
+      return getFinanceList(connector, '/budget-categories', headers, pagination);
     },
   }
 }

@@ -1,3 +1,5 @@
+import { getFinanceList } from '../pages';
+
 export default function createService(connector, headers) {
   return {
     createAccountDeposit(operation) {
@@ -29,13 +31,7 @@ export default function createService(connector, headers) {
     },
 
     fetchEntriesByAccount(accountId, pagination = null) {
-      let config = { ...headers };
-
-      if (pagination !== null) {
-        config = { ...config, params: { ...config.params, ...pagination } };
-      }
-
-      return connector.get(`/entries/accounts/${accountId}`, config);
+      return getFinanceList(connector, `/entries/accounts/${accountId}`, headers, pagination);
     }
   };
 }

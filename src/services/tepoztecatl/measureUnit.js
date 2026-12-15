@@ -1,3 +1,5 @@
+import { getStorageList } from '../pages';
+
 export default function createService(connector, headers) {
   return {
     createMeasureUnit(measureUnit) {
@@ -17,13 +19,7 @@ export default function createService(connector, headers) {
     },
 
     fetchMeasureUnitList(pagination = null) {
-      let config = { ...headers };
-
-      if (pagination !== null) {
-        config = { ...config, params: { ...pagination } };
-      }
-
-      return connector.get('/measure_units', config);
+      return getStorageList(connector, '/measure_units', headers, pagination);
     },
   }
 }

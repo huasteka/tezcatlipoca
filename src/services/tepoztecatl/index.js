@@ -1,6 +1,6 @@
 import axios from 'axios';
 import config from '@/config';
-import { setUnauthorizedInterceptor } from '@/services/interceptor';
+import { setTokenInterceptor, setUnauthorizedInterceptor } from '@/services/interceptor';
 import setItemServiceAPI from './item';
 import setMeasureUnitServiceAPI from './measureUnit';
 import setOperationServiceAPI from './operation';
@@ -9,6 +9,7 @@ import setStorageServiceAPI from './storage';
 const connector = axios.create({
   baseURL: `${config.tepoztecatl}/api`,
 });
+setTokenInterceptor(connector);
 
 function headers(bearerToken) {
   return {

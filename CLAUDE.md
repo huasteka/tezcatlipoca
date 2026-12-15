@@ -50,7 +50,8 @@ Each service folder has an `index.js` that creates one Axios connector, exposes 
 
 ### Stores (Pinia)
 - `stores/authentication.js` keeps the bearer token and profile in localStorage (via `useLocalStorage`); `isAuthenticated` is just `token !== null`.
-- Domain stores (`stores/storage.js`, `stores/finance.js`, `stores/sales/*.js`) call `useAuthStore()` **at module top level**, read the token once, and build their service instances then. The token is therefore captured when the store module is first imported (domain views are lazy-loaded under `/dashboard`, after login). Keep this in mind when changing auth or adding stores.
+- Domain stores (`stores/storage.js`, `stores/finance.js`, `stores/sales/*.js`) build their service instances once, at import. The token they pass is overridden on every request by `setTokenInterceptor` (`services/interceptor.js`), so a new connector must register it.
+- List requests go through `services/pages.js`, which loads every page unless a `pagination` argument is given.
 - Stores keep entities as id-keyed maps (`xxxList`) with getters returning `Object.values(...)`, and update state with `this.$patch(fn)`.
 
 ### Routing

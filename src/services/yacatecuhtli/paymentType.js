@@ -1,3 +1,5 @@
+import { getFinanceList } from '../pages';
+
 export default function createService(connector, headers) {
   return {
     createPaymentType(paymentType) {
@@ -17,13 +19,7 @@ export default function createService(connector, headers) {
     },
 
     fetchPaymentTypeList(pagination = null) {
-      let config = { ...headers };
-
-      if (pagination !== null) {
-        config = { ...config, params: { ...pagination } };
-      }
-
-      return connector.get('/payment-types', config);
+      return getFinanceList(connector, '/payment-types', headers, pagination);
     },
   }
 }

@@ -1,3 +1,5 @@
+import { getSalesList } from '../pages';
+
 export default function createService(connector, headers) {
   return {
     createProduct(product) {
@@ -17,13 +19,7 @@ export default function createService(connector, headers) {
     },
 
     fetchProductList(pagination = null) {
-      let config = { ...headers };
-
-      if (pagination !== null) {
-        config = { ...config, params: { ...pagination } };
-      }
-
-      return connector.get('/products', config);
+      return getSalesList(connector, '/products', headers, pagination);
     },
   }
 }

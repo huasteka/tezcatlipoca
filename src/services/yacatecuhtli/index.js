@@ -1,6 +1,6 @@
 import axios from 'axios';
 import config from '@/config';
-import { setUnauthorizedInterceptor } from '@/services/interceptor';
+import { setTokenInterceptor, setUnauthorizedInterceptor } from '@/services/interceptor';
 import setAccountServiceAPI from './account';
 import setBudgetGroupAPI from './budgetGroup';
 import setBudgetCategoryServiceAPI from './budgetCategory';
@@ -10,6 +10,7 @@ import setPaymentTypeAPI from './paymentType';
 const connector = axios.create({
   baseURL: `${config.yacatecuhtli}/api`,
 });
+setTokenInterceptor(connector);
 
 function headers(bearerToken) {
   return {

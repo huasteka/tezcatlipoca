@@ -1,3 +1,5 @@
+import { getFinanceList } from '../pages';
+
 export default function createService(connector, headers) {
   return {
     createBudgetGroup(budgetGroup) {
@@ -17,13 +19,7 @@ export default function createService(connector, headers) {
     },
 
     fetchBudgetGroupList(pagination = null) {
-      let config = { ...headers };
-
-      if (pagination !== null) {
-        config = { ...config, params: { ...pagination } };
-      }
-
-      return connector.get('/budget-groups', config);
+      return getFinanceList(connector, '/budget-groups', headers, pagination);
     },
   }
 }

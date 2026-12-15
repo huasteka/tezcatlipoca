@@ -1,3 +1,5 @@
+import { getFinanceList } from '../pages';
+
 export default function createService(connector, headers) {
   return {
     createAccount(account) {
@@ -17,13 +19,7 @@ export default function createService(connector, headers) {
     },
 
     fetchAccountList(pagination = null) {
-      let config = { ...headers };
-
-      if (pagination !== null) {
-        config = { ...config, params: { ...pagination } };
-      }
-
-      return connector.get('/accounts', config);
+      return getFinanceList(connector, '/accounts', headers, pagination);
     },
   }
 }

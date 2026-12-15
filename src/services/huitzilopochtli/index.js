@@ -1,6 +1,6 @@
 import axios from 'axios';
 import config from '@/config';
-import { setUnauthorizedInterceptor } from '@/services/interceptor';
+import { setTokenInterceptor, setUnauthorizedInterceptor } from '@/services/interceptor';
 import setClientAPI from './client';
 import setDeliveryAddressAPI from './deliveryAddess';
 import setMerchandiseAPI from './merchandise';
@@ -12,6 +12,7 @@ import setSupplierAPI from './supplier';
 const connector = axios.create({
   baseURL: `${config.huitzilopochtli}/api`,
 });
+setTokenInterceptor(connector);
 
 function headers(bearerToken) {
   return {

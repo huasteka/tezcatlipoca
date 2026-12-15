@@ -1,3 +1,5 @@
+import { getStorageList } from '../pages';
+
 export default function createService(connector, headers) {
   return {
     createStorage(storage) {
@@ -21,13 +23,7 @@ export default function createService(connector, headers) {
     },
 
     fetchStorageList(pagination = null) {
-      let config = { ...headers };
-
-      if (pagination !== null) {
-        config = { ...config, params: { ...pagination } };
-      }
-
-      return connector.get('/storages', config);
+      return getStorageList(connector, '/storages', headers, pagination);
     },
   }
 }

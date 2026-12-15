@@ -1,3 +1,5 @@
+import { getStorageList } from '../pages';
+
 export default function createService(connector, headers) {
   return {
     createStockDeposit(operation) {
@@ -24,11 +26,7 @@ export default function createService(connector, headers) {
         config = { ...config, params: { storage_id: storageId } };
       }
 
-      if (pagination !== null) {
-        config = { ...config, params: { ...config.params, ...pagination } };
-      }
-
-      return connector.get('/operations/stocks/history', config);
+      return getStorageList(connector, '/operations/stocks/history', config, pagination);
     }
   };
 }
